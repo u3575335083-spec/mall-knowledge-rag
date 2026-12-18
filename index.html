@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知页 · 积分商城知识库</title>
+<link rel="stylesheet" href="/ui.css">
+<script src="/ui.js" defer></script>
+</head>
+<body>
+<header><nav>
+<div class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#126257"/><path d="m7 12 11-5 11 5-11 5z" fill="#d3fcab"/><path d="m7 17 11 5 11-5M7 22l11 5 11-5" stroke="white" stroke-width="2.5" stroke-linejoin="round" fill="none"/></svg>知页<span>积分商城知识库</span></div>
+<div class="head-tools"><span id="count"></span><button class="outline" id="open-library">文档库　＋</button></div>
+</nav></header>
+<main>
+<section class="intro"><div><div class="kicker"><i></i> 本地离线演示　/　合成商城数据</div><h1>商城规则，逐条查证</h1></div><button id="reset" class="text-button">↺　新对话</button></section>
+<div class="grid">
+<section>
+<div class="box search">
+<form id="ask"><label for="query">询问规则或继续追问</label>
+<div class="entry"><input autocomplete="off" id="query" required maxlength="300" placeholder="例如，退货后积分什么时候到账？"><button class="primary" id="submit">提问　↗</button></div>
+</form>
+<div class="examples" id="examples"></div>
+<div id="previous" class="small"></div>
+</div>
+<article class="box answer">
+<div class="row"><h2>回答依据</h2><span class="pill" id="badge"></span></div>
+<h3 id="question"></h3>
+<div id="result" aria-live="polite"></div>
+<div id="tip" class="small"></div>
+</article>
+<details id="history" class="box history" hidden><summary id="history-label">本轮记录</summary><div id="past"></div></details>
+</section>
+<aside class="box trace">
+<div class="row"><h2>检索过程</h2><label class="range">Top K <select id="k" aria-label="保留候选数"></select></label></div>
+<div class="steps">
+<section><h4>查询改写</h4><p id="rewrite"></p></section>
+<section><h4>多路召回</h4><div id="channels"></div></section>
+<section><h4>融合与重排</h4>
+<div class="small">按综合分排序，展开可查看各路分数和原文。</div>
+<div id="rankings"></div></section>
+<section><h4>证据检查</h4><div id="checks"></div></section>
+</div>
+</aside>
+</div>
+<footer>本地文本检索与原文引用　·　仅用于学习演示，不连接真实商城或外部模型。</footer>
+</main>
+<dialog id="library">
+<div class="row"><h2>本地文档库</h2><button id="close" aria-label="关闭" class="text-button">关闭　×</button></div>
+<p class="small">文件留在本机。仅导入有权使用的非敏感文本，同名文档会整体替换。请使用 UTF-8 编码，每篇最多 2 万字符。</p>
+<form id="upload">
+<label for="file">选择 Markdown 或 TXT 文件，也可以直接粘贴</label>
+<input type="file" id="file" accept=".md,.txt,.markdown">
+<label for="name">文档名</label><input id="name" required placeholder="例如　停车指南.md" maxlength="80" value="停车指南.md">
+<label for="body">文档正文</label><textarea rows="5" id="body" required maxlength="20000" placeholder="# 停车规则&#10;星光广场凭购物小票可免费停车三小时。"></textarea>
+<div class="row"><button type="button" id="fill" class="text-button">填入示例文档</button><button class="primary">导入文档</button></div>
+</form>
+<div id="upload-status" role="status"></div>
+<h3>已收录片段</h3><div id="catalog"></div>
+</dialog>
+<div id="notice" role="alert" hidden></div>
+</body></html>
