@@ -1,0 +1,1121 @@
+[
+  {
+    "k": 1,
+    "answerable": 8,
+    "unsupported": 3,
+    "scores": {
+      "bm25": {
+        "complete": 6,
+        "context_precision": 1.0,
+        "context_recall": 0.875
+      },
+      "dense": {
+        "complete": 6,
+        "context_precision": 1.0,
+        "context_recall": 0.875
+      },
+      "graph": {
+        "complete": 5,
+        "context_precision": 0.875,
+        "context_recall": 0.75
+      },
+      "reranker": {
+        "complete": 6,
+        "context_precision": 1.0,
+        "context_recall": 0.875
+      },
+      "final": {
+        "complete": 6,
+        "context_precision": 1.0,
+        "context_recall": 0.875
+      }
+    },
+    "exact_citations": 6,
+    "correct_refusals": 3,
+    "details": [
+      {
+        "question": "退货返还的积分有效期会重新计算吗？",
+        "gold": [
+          "A1",
+          "P2"
+        ],
+        "citations": [],
+        "answered": false,
+        "stages": {
+          "bm25": [
+            "P2"
+          ],
+          "dense": [
+            "P2"
+          ],
+          "graph": [
+            "A1"
+          ],
+          "reranker": [
+            "P2"
+          ],
+          "final": [
+            "A1"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": false,
+            "context_precision": 0.9999999999,
+            "context_recall": 0.5
+          },
+          "dense": {
+            "complete": false,
+            "context_precision": 0.9999999999,
+            "context_recall": 0.5
+          },
+          "graph": {
+            "complete": false,
+            "context_precision": 0.9999999999,
+            "context_recall": 0.5
+          },
+          "reranker": {
+            "complete": false,
+            "context_precision": 0.9999999999,
+            "context_recall": 0.5
+          },
+          "final": {
+            "complete": false,
+            "context_precision": 0.9999999999,
+            "context_recall": 0.5
+          }
+        }
+      },
+      {
+        "question": "兑换商品退货后，积分多久退回？",
+        "gold": [
+          "A1",
+          "P2"
+        ],
+        "citations": [],
+        "answered": false,
+        "stages": {
+          "bm25": [
+            "A1"
+          ],
+          "dense": [
+            "A1"
+          ],
+          "graph": [
+            "A1"
+          ],
+          "reranker": [
+            "A1"
+          ],
+          "final": [
+            "A1"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": false,
+            "context_precision": 0.9999999999,
+            "context_recall": 0.5
+          },
+          "dense": {
+            "complete": false,
+            "context_precision": 0.9999999999,
+            "context_recall": 0.5
+          },
+          "graph": {
+            "complete": false,
+            "context_precision": 0.9999999999,
+            "context_recall": 0.5
+          },
+          "reranker": {
+            "complete": false,
+            "context_precision": 0.9999999999,
+            "context_recall": 0.5
+          },
+          "final": {
+            "complete": false,
+            "context_precision": 0.9999999999,
+            "context_recall": 0.5
+          }
+        }
+      },
+      {
+        "question": "新获得的积分有效期多久？",
+        "gold": [
+          "P1"
+        ],
+        "citations": [
+          "P1"
+        ],
+        "answered": true,
+        "stages": {
+          "bm25": [
+            "P1"
+          ],
+          "dense": [
+            "P1"
+          ],
+          "graph": [
+            "P1"
+          ],
+          "reranker": [
+            "P1"
+          ],
+          "final": [
+            "P1"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "dense": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "graph": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "reranker": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "final": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          }
+        }
+      },
+      {
+        "question": "保温杯需要多少积分？",
+        "gold": [
+          "R1"
+        ],
+        "citations": [
+          "R1"
+        ],
+        "answered": true,
+        "stages": {
+          "bm25": [
+            "R1"
+          ],
+          "dense": [
+            "R1"
+          ],
+          "graph": [
+            "R1"
+          ],
+          "reranker": [
+            "R1"
+          ],
+          "final": [
+            "R1"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "dense": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "graph": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "reranker": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "final": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          }
+        }
+      },
+      {
+        "question": "茶包每月限兑几盒？",
+        "gold": [
+          "R2"
+        ],
+        "citations": [
+          "R2"
+        ],
+        "answered": true,
+        "stages": {
+          "bm25": [
+            "R2"
+          ],
+          "dense": [
+            "R2"
+          ],
+          "graph": [
+            "R2"
+          ],
+          "reranker": [
+            "R2"
+          ],
+          "final": [
+            "R2"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "dense": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "graph": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "reranker": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "final": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          }
+        }
+      },
+      {
+        "question": "签到能拿多少积分？",
+        "gold": [
+          "S1"
+        ],
+        "citations": [
+          "S1"
+        ],
+        "answered": true,
+        "stages": {
+          "bm25": [
+            "S1"
+          ],
+          "dense": [
+            "S1"
+          ],
+          "graph": [
+            "S1"
+          ],
+          "reranker": [
+            "S1"
+          ],
+          "final": [
+            "S1"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "dense": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "graph": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "reranker": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "final": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          }
+        }
+      },
+      {
+        "question": "积分可以转给朋友吗？",
+        "gold": [
+          "S2"
+        ],
+        "citations": [
+          "S2"
+        ],
+        "answered": true,
+        "stages": {
+          "bm25": [
+            "S2"
+          ],
+          "dense": [
+            "S2"
+          ],
+          "graph": [
+            "A1"
+          ],
+          "reranker": [
+            "S2"
+          ],
+          "final": [
+            "S2"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "dense": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "graph": {
+            "complete": false,
+            "context_precision": 0.0,
+            "context_recall": 0.0
+          },
+          "reranker": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "final": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          }
+        }
+      },
+      {
+        "question": "商品破损怎么申请售后？",
+        "gold": [
+          "A2"
+        ],
+        "citations": [
+          "A2"
+        ],
+        "answered": true,
+        "stages": {
+          "bm25": [
+            "A2"
+          ],
+          "dense": [
+            "A2"
+          ],
+          "graph": [
+            "A2"
+          ],
+          "reranker": [
+            "A2"
+          ],
+          "final": [
+            "A2"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "dense": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "graph": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "reranker": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "final": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          }
+        }
+      },
+      {
+        "question": "兑换保温杯包邮吗？",
+        "gold": [],
+        "citations": [],
+        "answered": false,
+        "stages": {
+          "bm25": [
+            "R1"
+          ],
+          "dense": [
+            "R1"
+          ],
+          "graph": [
+            "R1"
+          ],
+          "reranker": [
+            "R1"
+          ],
+          "final": [
+            "R1"
+          ]
+        }
+      },
+      {
+        "question": "发票如何开具？",
+        "gold": [],
+        "citations": [],
+        "answered": false,
+        "stages": {
+          "bm25": [
+            "S1"
+          ],
+          "dense": [
+            "A2"
+          ],
+          "graph": [],
+          "reranker": [
+            "A1"
+          ],
+          "final": [
+            "A1"
+          ]
+        }
+      },
+      {
+        "question": "如何更换手机号？",
+        "gold": [],
+        "citations": [],
+        "answered": false,
+        "stages": {
+          "bm25": [
+            "R2"
+          ],
+          "dense": [
+            "A1"
+          ],
+          "graph": [],
+          "reranker": [
+            "A2"
+          ],
+          "final": [
+            "A2"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "k": 2,
+    "answerable": 8,
+    "unsupported": 3,
+    "scores": {
+      "bm25": {
+        "complete": 6,
+        "context_precision": 1.0,
+        "context_recall": 0.875
+      },
+      "dense": {
+        "complete": 8,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      },
+      "graph": {
+        "complete": 7,
+        "context_precision": 0.875,
+        "context_recall": 0.875
+      },
+      "reranker": {
+        "complete": 8,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      },
+      "final": {
+        "complete": 8,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      }
+    },
+    "exact_citations": 8,
+    "correct_refusals": 3,
+    "details": [
+      {
+        "question": "退货返还的积分有效期会重新计算吗？",
+        "gold": [
+          "A1",
+          "P2"
+        ],
+        "citations": [
+          "A1",
+          "P2"
+        ],
+        "answered": true,
+        "stages": {
+          "bm25": [
+            "P2",
+            "P1"
+          ],
+          "dense": [
+            "P2",
+            "A1"
+          ],
+          "graph": [
+            "A1",
+            "P2"
+          ],
+          "reranker": [
+            "P2",
+            "A1"
+          ],
+          "final": [
+            "A1",
+            "P2"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": false,
+            "context_precision": 0.9999999999,
+            "context_recall": 0.5
+          },
+          "dense": {
+            "complete": true,
+            "context_precision": 0.99999999995,
+            "context_recall": 1.0
+          },
+          "graph": {
+            "complete": true,
+            "context_precision": 0.99999999995,
+            "context_recall": 1.0
+          },
+          "reranker": {
+            "complete": true,
+            "context_precision": 0.99999999995,
+            "context_recall": 1.0
+          },
+          "final": {
+            "complete": true,
+            "context_precision": 0.99999999995,
+            "context_recall": 1.0
+          }
+        }
+      },
+      {
+        "question": "兑换商品退货后，积分多久退回？",
+        "gold": [
+          "A1",
+          "P2"
+        ],
+        "citations": [
+          "A1",
+          "P2"
+        ],
+        "answered": true,
+        "stages": {
+          "bm25": [
+            "A1",
+            "A2"
+          ],
+          "dense": [
+            "A1",
+            "P2"
+          ],
+          "graph": [
+            "A1",
+            "P2"
+          ],
+          "reranker": [
+            "A1",
+            "P2"
+          ],
+          "final": [
+            "A1",
+            "P2"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": false,
+            "context_precision": 0.9999999999,
+            "context_recall": 0.5
+          },
+          "dense": {
+            "complete": true,
+            "context_precision": 0.99999999995,
+            "context_recall": 1.0
+          },
+          "graph": {
+            "complete": true,
+            "context_precision": 0.99999999995,
+            "context_recall": 1.0
+          },
+          "reranker": {
+            "complete": true,
+            "context_precision": 0.99999999995,
+            "context_recall": 1.0
+          },
+          "final": {
+            "complete": true,
+            "context_precision": 0.99999999995,
+            "context_recall": 1.0
+          }
+        }
+      },
+      {
+        "question": "新获得的积分有效期多久？",
+        "gold": [
+          "P1"
+        ],
+        "citations": [
+          "P1"
+        ],
+        "answered": true,
+        "stages": {
+          "bm25": [
+            "P1",
+            "P2"
+          ],
+          "dense": [
+            "P1",
+            "P2"
+          ],
+          "graph": [
+            "P1",
+            "P2"
+          ],
+          "reranker": [
+            "P1",
+            "P2"
+          ],
+          "final": [
+            "P1",
+            "P2"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "dense": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "graph": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "reranker": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "final": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          }
+        }
+      },
+      {
+        "question": "保温杯需要多少积分？",
+        "gold": [
+          "R1"
+        ],
+        "citations": [
+          "R1"
+        ],
+        "answered": true,
+        "stages": {
+          "bm25": [
+            "R1",
+            "R2"
+          ],
+          "dense": [
+            "R1",
+            "R2"
+          ],
+          "graph": [
+            "R1",
+            "A1"
+          ],
+          "reranker": [
+            "R1",
+            "S1"
+          ],
+          "final": [
+            "R1",
+            "S1"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "dense": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "graph": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "reranker": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "final": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          }
+        }
+      },
+      {
+        "question": "茶包每月限兑几盒？",
+        "gold": [
+          "R2"
+        ],
+        "citations": [
+          "R2"
+        ],
+        "answered": true,
+        "stages": {
+          "bm25": [
+            "R2",
+            "R1"
+          ],
+          "dense": [
+            "R2",
+            "R1"
+          ],
+          "graph": [
+            "R2"
+          ],
+          "reranker": [
+            "R2",
+            "R1"
+          ],
+          "final": [
+            "R2",
+            "R1"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "dense": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "graph": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "reranker": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "final": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          }
+        }
+      },
+      {
+        "question": "签到能拿多少积分？",
+        "gold": [
+          "S1"
+        ],
+        "citations": [
+          "S1"
+        ],
+        "answered": true,
+        "stages": {
+          "bm25": [
+            "S1",
+            "S2"
+          ],
+          "dense": [
+            "S1",
+            "P1"
+          ],
+          "graph": [
+            "S1",
+            "A1"
+          ],
+          "reranker": [
+            "S1",
+            "P1"
+          ],
+          "final": [
+            "S1",
+            "P1"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "dense": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "graph": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "reranker": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "final": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          }
+        }
+      },
+      {
+        "question": "积分可以转给朋友吗？",
+        "gold": [
+          "S2"
+        ],
+        "citations": [
+          "S2"
+        ],
+        "answered": true,
+        "stages": {
+          "bm25": [
+            "S2",
+            "S1"
+          ],
+          "dense": [
+            "S2",
+            "S1"
+          ],
+          "graph": [
+            "A1",
+            "P2"
+          ],
+          "reranker": [
+            "S2",
+            "A1"
+          ],
+          "final": [
+            "S2",
+            "A1"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "dense": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "graph": {
+            "complete": false,
+            "context_precision": 0.0,
+            "context_recall": 0.0
+          },
+          "reranker": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "final": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          }
+        }
+      },
+      {
+        "question": "商品破损怎么申请售后？",
+        "gold": [
+          "A2"
+        ],
+        "citations": [
+          "A2"
+        ],
+        "answered": true,
+        "stages": {
+          "bm25": [
+            "A2",
+            "A1"
+          ],
+          "dense": [
+            "A2",
+            "A1"
+          ],
+          "graph": [
+            "A2",
+            "A1"
+          ],
+          "reranker": [
+            "A2",
+            "A1"
+          ],
+          "final": [
+            "A2",
+            "A1"
+          ]
+        },
+        "metrics": {
+          "bm25": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "dense": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "graph": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "reranker": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          },
+          "final": {
+            "complete": true,
+            "context_precision": 0.9999999999,
+            "context_recall": 1.0
+          }
+        }
+      },
+      {
+        "question": "兑换保温杯包邮吗？",
+        "gold": [],
+        "citations": [],
+        "answered": false,
+        "stages": {
+          "bm25": [
+            "R1",
+            "R2"
+          ],
+          "dense": [
+            "R1",
+            "R2"
+          ],
+          "graph": [
+            "R1",
+            "A1"
+          ],
+          "reranker": [
+            "R1",
+            "A1"
+          ],
+          "final": [
+            "R1",
+            "A1"
+          ]
+        }
+      },
+      {
+        "question": "发票如何开具？",
+        "gold": [],
+        "citations": [],
+        "answered": false,
+        "stages": {
+          "bm25": [
+            "S1"
+          ],
+          "dense": [
+            "A2",
+            "A1"
+          ],
+          "graph": [],
+          "reranker": [
+            "A1",
+            "P2"
+          ],
+          "final": [
+            "A1",
+            "P2"
+          ]
+        }
+      },
+      {
+        "question": "如何更换手机号？",
+        "gold": [],
+        "citations": [],
+        "answered": false,
+        "stages": {
+          "bm25": [
+            "R2",
+            "R1"
+          ],
+          "dense": [
+            "A1",
+            "A2"
+          ],
+          "graph": [],
+          "reranker": [
+            "A2",
+            "A1"
+          ],
+          "final": [
+            "A2",
+            "A1"
+          ]
+        }
+      }
+    ]
+  }
+]

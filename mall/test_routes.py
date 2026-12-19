@@ -52,7 +52,7 @@ class Routes(unittest.TestCase):
                                                   Chat=lambda: SimpleNamespace(enabled=False))}
         with TemporaryDirectory() as folder, patch.dict(sys.modules, modules), patch.dict(
                 os.environ, MALL_DB=str(Path(folder) / "test.db"), MONGODB_URI="",
-                MINIO_ENDPOINT="", SEARXNG_URL="", LANGSMITH_TRACING="false"):
+                MINIO_ENDPOINT="", SEARXNG_URL="", LANGSMITH_TRACING="false", MALL_TRACE_LOCAL="1"):
             from .api import app
             with TestClient(app) as client:
                 app.state.mall.models.embedding = str(Path(folder) / "weights")
@@ -60,6 +60,9 @@ class Routes(unittest.TestCase):
                 response = client.post("/api/ask", json={"question": "退货积分何时到账",
                                                          "session_id": "s1"})
                 self.assertEqual(response.json()["citations"], ["A1", "P2"])
+                trace = response.json()["timing_ms"]
+                self.assertEqual(set(trace), {"rewrite", "retrieve", "rerank", "answer"})
+                self.assertTrue(all(isinstance(v, (float, int)) and v >= 0 for v in trace.values()))
                 follow = client.post("/api/ask", json={"question": "那过期了呢？",
                                                        "session_id": "s1"})
                 self.assertIn("退货", follow.json()["rewritten"])

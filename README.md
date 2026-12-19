@@ -15,7 +15,8 @@
 
 - 在网页询问退货积分的有效期，Qwen 引用 A1 的两个工作日退回规则和 P2 的原到期日规则。把 Top K 设为 1 后缺少 P2，页面停止作答。
 - 另用 Milvus Lite 3.2.2 验证了本地双索引、Neo4j 检索和 Markdown 导入。
-- 以上使用随仓库提供的虚构条款。自建 MinerU、视觉模型、网页搜索、RAGAS 评审服务与 LangSmith 需要分别配置，本次未连接这些外部服务。
+- 本地 SmolVLM-500M 从合成 PDF 的嵌入图片中读到 B 区免费停车两小时。模型漏掉了标牌下方出示小票的英文小字，PDF 中文文本层保留了这条要求。详见[图文复现步骤](docs/multimodal.md)。
+- 数据均为合成示例。外部 MinerU、视觉端点、网页搜索、RAGAS 大模型评判端和 LangSmith 云端未参与这组测试。
 
 ## 服务版启动
 
@@ -52,7 +53,7 @@ python -m uvicorn mall.api:app --host 127.0.0.1 --port 8112 --workers 1
 
 ## 数据与检索过程
 
-1. [文档处理](mall/connectors.py) 支持 Markdown、TXT 和 PDF。默认用 pypdf 读 PDF 文本层。配置自建 MinerU 服务的 `MINERU_URL` 后向其 `/file_parse` 上传 PDF，读取 `results` 中的 Markdown 和图片。再配置 `VLM_MODEL`、`OPENAI_BASE_URL` 可调用兼容图像输入的视觉模型，把说明写回原图位置。配置 MinIO 后，按内容摘要保存原始文件和图片。入库失败时已写入的对象可能保留。PDF 和提取的图片会发往已启用的解析和视觉服务。
+1. [文档处理](mall/pdf_ingest.py) 支持 PDF 文本层和内嵌图像，另支持 Markdown 和 TXT。设置 `VLM_LOCAL_PATH` 可用本地 SmolVLM 描述图片。设置 `MINERU_URL` 可对接自建解析服务，默认调用单文件包装器的 `/v1/file_parse`，旧版使用 `MINERU_API=legacy`。配置外部解析、视觉端点时，PDF、图片将发往相应服务。MinIO 按内容摘要保存源文件和图片，失败时可能保留部分对象。参见[图文入库指南](docs/multimodal.md)。
 2. [索引发布](mall/index.py) 按标题、段落和句子切分。用 BGE 归一化向量做 COSINE 检索，用[应用侧 BM25 权重](mall/core.py)和查询词指示向量在 Milvus 做稀疏内积。在 Neo4j 写入条款、词典命中的商品与规则等主题，以及内置条款之间的依赖。仅有话题关系并不证明两份文件相互依赖。
 3. [LangGraph](mall/workflow.py) 使用会话上文改写问题，分别查 Milvus 稠密向量、BM25、Neo4j。启用生成且 `HYDE=1` 时，Qwen 生成假设段落用于额外向量查询，假设段落不会进入引用。配置 `SEARXNG_URL` 后会把检索问题发送到支持 JSON 的 SearXNG，取前五条结果的摘要，不抓取返回的网址。
 4. 对每路名次累加 `1 / (60 + rank)`，保留最多 24 条候选。[重排器](mall/models.py) 支持 Qwen3-Reranker 的 yes/no 对数值归一化或 BGE 交叉编码器。对已知规则，先保留召回到的必要条款再截断，缺一即拒答。对新文档或网页摘要，在前 K 条中选择首个词项覆盖率至少 50% 且重排分不低于 `RERANK_THRESHOLD` 的候选。默认阈值 0.4 未经业务标定。
@@ -69,7 +70,30 @@ curl http://127.0.0.1:8112/api/jobs/替换成实际任务编号
 
 网页为每轮会话生成独立 ID，手动调用时传相同 `session_id` 可读取上一轮问题，显式传 `previous` 会覆盖历史。不传 ID 不保存会话。SSE 依次发送状态、核验后的分段文本和最终结果。上传接口返回 202 和 `task_id`，可查询 pending、done 或 failed，任务状态只在进程内保存，重启会丢失。服务不包含账号鉴权、租户隔离或敏感数据治理，请仅在可信本机处理已授权的非敏感内容。
 
-## 评估与追踪
+## 本地评估与追踪
+
+使用与上方相同的独立 Milvus、BGE 编码器和 Qwen3 重排器，关闭生成、HyDE、网页搜索和远程追踪。每轮向服务发送 8 道可回答问题和 3 道无答案问题。表中“找全”要求前 K 条覆盖全部参考证据。以下数据来自[两轮实际 HTTP 请求的逐题结果](docs/benchmark.json)。
+
+| K | BM25 找全 | 稠密向量找全 | 图谱找全 | 模型重排找全 | 应用依赖规则后找全 | 引用完全匹配 | 正确拒答 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 6/8 | 6/8 | 5/8 | 6/8 | 6/8 | 6/8 | 3/3 |
+| 2 | 6/8 | 8/8 | 7/8 | 8/8 | 8/8 | 8/8 | 3/3 |
+
+例如退货积分问题涉及 A1 和 P2 两份条款，只有一条时系统拒答。K 从 1 增至 2，最终检索的 RAGAS 上下文召回率从 0.875 升至 1.000。两次上下文平均精度均为 1.000，因为相关条款一直排在前面。样本很少，内置条款带有手写依赖，不能外推到真实商城。
+
+1. 启动独立示例服务。设置 `MALL_DB=data/eval.sqlite3`，保持 `OPENAI_BASE_URL`、`QWEN_LOCAL_PATH` 和 `SEARXNG_URL` 为空，关闭 `LANGSMITH_TRACING`。不要导入文档。
+2. 在第二个终端使用独立的 Python 3.11 或 3.12 评测环境。安装 `requirements-eval.txt` 后执行以下命令。评测器只访问回环地址，检查示例库、生成模式和追踪设置。无需评判模型密钥。
+
+```sh
+python -m mall.benchmark --k 1 2 --output data/benchmark.json
+python -m unittest mall.test_benchmark -v
+```
+
+[评测器](mall/benchmark.py) 使用 RAGAS 0.2.15 的 NonLLMContextPrecisionWithReference 和 NonLLMContextRecall，以 ExactMatch 对比条款原文。只对有参考证据的 8 题做宏平均，空召回计零。无答案题单独核对拒答及引用。这些指标不评价模型生成内容的忠实度。
+
+在主服务环境运行 `python -m mall.check --trace-local`，或设置 `MALL_TRACE_LOCAL=1` 后启动服务。LangSmith SDK 在内存中记录改写、召回、重排、回答四个阶段，响应中的 `timing_ms` 只包含各阶段用时，单位为毫秒。上传文档关闭追踪。配置好本地视觉模型且清空 `MINERU_URL` 后，运行 `python -m mall.check --trace-local --pdf-vision` 可同时检查合成 PDF 入库与图谱召回。
+
+## 可选的外部评估与追踪
 
 - `python -m unittest discover -v` 测试检索数学、跨条款依赖、生成引用检查和原演示。另用 `python -m mall.check` 创建独立目录并实际读写数据库，核验各路召回、会话保存、截断拒答和新文档可检索性。检查结束尝试回收临时图谱和向量集合，已配置的 MinIO 和 MongoDB 仍可能保留合成样本。
 - [LangSmith 追踪](https://docs.langchain.com/langsmith/trace-with-langgraph) 通过 `LANGSMITH_TRACING=true`、`LANGSMITH_PROJECT` 与 `LANGSMITH_API_KEY` 启用。在项目中查看 `mall-retrieval-qa` 下的 rewrite、retrieve、rerank、answer 节点和耗时。示例隐藏输入、输出，上传流程单独关闭追踪。开启后服务会发送追踪元数据。

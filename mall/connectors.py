@@ -1,7 +1,6 @@
 """Adapters for document parsing, object storage, web results and dialogue history."""
 from __future__ import annotations
 
-import base64
 import hashlib
 import os
 import re
@@ -37,45 +36,8 @@ def chunks(name, text):
 
 
 def parse_pdf(data, chat, objects):
-    if not data.startswith(b"%PDF-"):
-        raise ValueError("不是有效的 PDF 文件。")
-    endpoint = os.getenv("MINERU_URL")
-    if not endpoint:
-        from pypdf import PdfReader
-        pdf = PdfReader(BytesIO(data))
-        if pdf.is_encrypted or len(pdf.pages) > 40:
-            raise ValueError("仅处理未加密且最多 40 页的 PDF。")
-        text = "\n\n".join(p.extract_text() or "" for p in pdf.pages)
-        if not text.strip():
-            raise ValueError("PDF 无文本层。请先配置 MinerU OCR。")
-        return text
-
-    response = httpx.post(
-        endpoint.rstrip("/") + "/file_parse", timeout=300,
-        files={"files": ("input.pdf", data, "application/pdf")},
-        data={"backend": "pipeline", "return_md": "true", "return_images": "true",
-              "response_format_zip": "false"})
-    response.raise_for_status()
-    parsed = next(iter(response.json()["results"].values()))
-    markdown = parsed["md_content"]
-    images = parsed.get("images") or {}
-    if len(images) > 20:
-        raise ValueError("单次最多处理 20 张图片。")
-    for filename, encoded in images.items():
-        raw = base64.b64decode(encoded.split(",", 1)[-1], validate=True)
-        if len(raw) > MAX_FILE:
-            raise ValueError("图片过大。")
-        kind = "image/png" if raw.startswith(b"\x89PNG") else "image/jpeg"
-        key = objects.store(raw, kind)
-        caption = ""
-        if os.getenv("VLM_MODEL"):
-            caption = chat.describe("data:" + kind + ";base64," + base64.b64encode(raw).decode())
-        note = "图像 " + (key or Path(filename).name) + " " + caption
-        pattern = r"!\[[^]]*]\((?:images/)?" + re.escape(Path(filename).name) + r"\)"
-        markdown, n = re.subn(pattern, lambda _: note, markdown)
-        if n == 0:
-            markdown += "\n\n" + note
-    return markdown
+    from .pdf_ingest import parse_pdf as ingest
+    return ingest(data, chat, objects)
 
 
 class Objects:

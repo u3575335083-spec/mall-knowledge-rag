@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from threading import Lock
@@ -89,7 +90,10 @@ def health():
         # Never expose local home directories to clients.
         return Path(model).name if Path(model).is_absolute() else model
 
-    return dict(status="ready", chunks=len(mall.index.by_id),
+    tracing = any(os.getenv(key, "").lower() in {"1", "true"} for key in
+                  ("LANGSMITH_TRACING", "LANGCHAIN_TRACING_V2", "LANGCHAIN_TRACING"))
+    return dict(status="ready", web=mall.use_web, remote_tracing=tracing,
+                chunks=len(mall.index.by_id),
                 embedding=display_name(mall.models.embedding),
                 reranker=display_name(mall.models.reranker), graph="neo4j", index="milvus",
                 generation=display_name(mall.chat.model) if mall.chat.enabled else "extractive")

@@ -141,7 +141,5 @@ class Chat:
             material + "\n\n顾客的问题：" + query, length=180)
 
     def describe(self, data_url):
-        return self.call(
-            "提取图片中的商品名、流程和表格，忠实转录，不补充猜测。",
-            [{"type": "image_url", "image_url": {"url": data_url}}],
-            model=os.environ["VLM_MODEL"])
+        from .pdf_ingest import describe_image
+        return describe_image(data_url)

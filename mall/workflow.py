@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import os
 import sqlite3
+from contextlib import nullcontext
 from dataclasses import asdict
 from pathlib import Path
 from threading import RLock
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
-from langsmith import tracing_context
+from langsmith import trace, tracing_context
 
 from catalog import DEMO
 from retrieval import REFUSE, rewrite
@@ -36,14 +37,26 @@ class Query(TypedDict, total=False):
     distances: dict
     items: dict
     result: dict
+    timing_ms: dict
 
 
-def pipeline(schema, *functions):
+def timed(fn, name):
+    def execute(state):
+        # Only timing metadata enters the local RunTree. No prompts, answers or documents.
+        with tracing_context(enabled="local"), trace(name, inputs={}) as span:
+            updated = fn(state)
+            span.end(outputs={})
+        duration = (span.end_time - span.start_time).total_seconds() * 1000
+        return {**updated, "timing_ms": {**state.get("timing_ms", {}), name: round(duration, 2)}}
+    return execute
+
+
+def pipeline(schema, *functions, local=False):
     graph = StateGraph(schema)
     previous = START
     for fn in functions:
         name = fn.__name__.lstrip("_")
-        graph.add_node(name, fn)
+        graph.add_node(name, timed(fn, name) if local else fn)
         graph.add_edge(previous, name)
         previous = name
     graph.add_edge(previous, END)
@@ -67,7 +80,9 @@ class Mall:
         self.use_web = bool(os.getenv("SEARXNG_URL"))
         self.use_hyde = bool(self.chat.enabled) and os.getenv("HYDE", "1") == "1"
         self.ingest = pipeline(Upload, self._parse, self._publish)
-        self.query = pipeline(Query, self._rewrite, self._retrieve, self._rerank, self._answer)
+        self.local_trace = os.getenv("MALL_TRACE_LOCAL") == "1"
+        self.query = pipeline(Query, self._rewrite, self._retrieve, self._rerank, self._answer,
+                              local=self.local_trace)
         try:
             self._publish({})
         except Exception:
@@ -182,11 +197,15 @@ class Mall:
     def ask(self, question, top_k=3, previous=None, session_id=""):
         if not question.strip() or len(question) > 300 or not 1 <= top_k <= 8:
             raise ValueError("问题须为 1 到 300 个字符，top_k 须为 1 到 8。")
-        with self.lock:
-            return self.query.invoke({"question": question.strip(), "top_k": top_k,
-                                      "previous": previous, "session_id": session_id},
-                                     config={"run_name": "mall-retrieval-qa",
-                                             "tags": ["milvus", "neo4j"]})["result"]
+        context = tracing_context(enabled=False) if self.local_trace else nullcontext()
+        with self.lock, context:
+            state = self.query.invoke(
+                {"question": question.strip(), "top_k": top_k, "previous": previous,
+                 "session_id": session_id},
+                config={"run_name": "mall-retrieval-qa", "tags": ["milvus", "neo4j"]})
+            if self.local_trace:
+                return {**state["result"], "timing_ms": state["timing_ms"]}
+            return state["result"]
 
     def catalog(self):
         with self.lock:

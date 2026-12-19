@@ -72,7 +72,7 @@ def select(question, items, scores, top_k, threshold, paths, fused, distances):
                                bm25=round(distances["bm25"].get(key, 0), 4),
                                cosine=round(distances["dense"].get(key, 0), 4),
                                selected=key in hits, cited=key in citations))
-    return dict(hits=hits, candidates=candidates, citations=citations, missing=missing,
+    return dict(hits=hits, reranked=ordered[:top_k], candidates=candidates, citations=citations, missing=missing,
                 required=required, answered=bool(citations), top_k=top_k,
                 reason=("缺少 " + "、".join(missing) if missing else
                         "已核对条款及其依赖。" if citations else "缺少足够的文档证据。"),
