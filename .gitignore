@@ -11,3 +11,10 @@ data/
 .pytest_cache/
 .DS_Store
 Thumbs.db
+!.env.example
+.eval/
+models/
+*.safetensors
+*.bin
+*.pem
+*.key

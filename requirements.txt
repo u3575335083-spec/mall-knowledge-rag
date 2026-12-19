@@ -1,0 +1,16 @@
+fastapi>=0.115,<1
+uvicorn>=0.32,<1
+python-multipart>=0.0.20,<1
+langgraph>=1.0,<2
+pydantic>=2.10,<3
+pymilvus>=2.6.4,<3.1
+neo4j>=5.26,<7
+transformers>=4.51,<5
+torch>=2.6,<3
+httpx>=0.28,<1
+pypdf>=5,<7
+pymongo>=4.11,<5
+minio>=7.2,<8
+python-dotenv>=1,<2
+sentencepiece>=0.2,<1
+langsmith>=0.3,<1

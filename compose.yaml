@@ -1,0 +1,63 @@
+name: mall-knowledge-rag
+services:
+  graph:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD in .env}"
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+    ports: ["127.0.0.1:17687:7687", "127.0.0.1:17474:7474"]
+    volumes: [graph-data:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#neo4j/}\" 'RETURN 1' >/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 15
+  mongo:
+    image: mongo:7.0
+    ports: ["127.0.0.1:17017:27017"]
+    volumes: [mongo-data:/data/db]
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.18
+    command: ["etcd", "--advertise-client-urls=http://etcd:2379", "--listen-client-urls=http://0.0.0.0:2379", "--data-dir=/etcd"]
+    volumes: [etcd-data:/etcd]
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+  minio:
+    image: milvusdb/minio:RELEASE.2024-12-18T13-15-44Z
+    command: ["server", "/data"]
+    environment:
+      MINIO_ROOT_USER: "${MINIO_ACCESS_KEY:?set MINIO_ACCESS_KEY in .env}"
+      MINIO_ROOT_PASSWORD: "${MINIO_SECRET_KEY:?set MINIO_SECRET_KEY in .env}"
+    volumes: [objects:/data]
+    ports: ["127.0.0.1:19000:9000"]
+  milvus:
+    image: milvusdb/milvus:v2.6.4
+    command: ["milvus", "run", "standalone"]
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+      MINIO_ACCESS_KEY_ID: "${MINIO_ACCESS_KEY}"
+      MINIO_SECRET_ACCESS_KEY: "${MINIO_SECRET_KEY}"
+      MINIO_REGION: us-east-1
+    depends_on:
+      etcd:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    volumes: [vectors:/var/lib/milvus]
+    ports: ["127.0.0.1:19530:19530"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 10s
+      timeout: 10s
+      retries: 18
+volumes:
+  graph-data: {}
+  mongo-data: {}
+  etcd-data: {}
+  objects: {}
+  vectors: {}
